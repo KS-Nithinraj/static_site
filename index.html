@@ -1,0 +1,233 @@
+<!--
+Static Page: static-page.html
+Description: Single-file modern static webpage (HTML + CSS + minimal JS).
+How to host on GitHub Pages:
+1. Create a new GitHub repository (public or private).
+2. Add this file as index.html in the repository root (upload via web UI or git).
+   - If you want to host from 'docs/' folder, put index.html inside 'docs' instead and choose that folder in Pages settings.
+3. Go to repository Settings -> Pages and choose branch 'main' (or 'master') and folder '/' (or '/docs').
+4. Save — the page will be published at https://<your-username>.github.io/<repo-name>/ (may take a minute).
+
+If you prefer automatic publishing from a branch named gh-pages, you can push to that branch and select it in Pages settings.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Static Page • Your Project</title>
+  <meta name="description" content="A clean, single-file static page ready to host on GitHub Pages." />
+  <meta property="og:title" content="Simple Static Page • Your Project" />
+  <meta property="og:description" content="A clean, single-file static page ready to host on GitHub Pages." />
+
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 12px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg, #071021 0%, #081326 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    nav a:hover{color:white}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:36px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    h1{font-size:28px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 16px}
+
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#2563eb);color:white;border:none;cursor:pointer}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .feature{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .feature h4{margin:0 0 6px}
+    .right-hero{display:flex;flex-direction:column;gap:12px}
+
+    .cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .gallery img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+
+    footer{margin-top:36px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .cards-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+      .gallery img{height:80px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+
+    /* simple mobile nav */
+    .menu-btn{display:none}
+    @media (max-width:720px){
+      nav{display:none}
+      .menu-btn{display:inline-flex}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SP</div>
+        <div>
+          <div style="font-weight:700">Simple Page</div>
+          <div class="muted" style="font-size:13px">Static site ready for GitHub Pages</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="menu-btn pill" onclick="toggleNav()">Menu</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="card">
+            <h1>Modern, minimal, single-file static page</h1>
+            <p class="lead">This page is built to be simple, fast and easy to deploy. Drop this file as <code>index.html</code> in a GitHub repo and enable Pages.</p>
+
+            <div class="features" id="features">
+              <div class="feature">
+                <h4>Fast</h4>
+                <div class="muted">No frameworks — tiny CSS and JS. Great for Pages or S3.</div>
+              </div>
+              <div class="feature">
+                <h4>Responsive</h4>
+                <div class="muted">Grid layout adapts to mobile, tablet and desktop.</div>
+              </div>
+              <div class="feature">
+                <h4>Customizable</h4>
+                <div class="muted">Easy to change colors, fonts and content in one file.</div>
+              </div>
+            </div>
+
+            <div style="margin-top:18px">
+              <button class="cta" onclick="copySnippet()">Copy repo-ready index.html</button>
+              <span style="margin-left:12px;color:var(--muted);font-size:13px">or download from your repo</span>
+            </div>
+
+          </div>
+
+          <div class="cards-grid">
+            <div class="card">
+              <h3 style="margin:0 0 6px">How to edit</h3>
+              <div class="muted">Open this file in any code editor. Change the title, hero, images (replace gallery src) and styles.</div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 6px">Make it yours</h3>
+              <div class="muted">Add your logo, customize colors at <code>:root</code>, or link external fonts if you want.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right-hero">
+          <div class="card">
+            <h4 style="margin:0 0 8px">Quick info</h4>
+            <div class="muted">Author: You</div>
+            <div class="muted">Repo: your-repo-name</div>
+            <div style="margin-top:12px">
+              <span class="pill">HTML</span>
+              <span class="pill" style="margin-left:8px">CSS</span>
+              <span class="pill" style="margin-left:8px">JS</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 8px">Preview</h4>
+            <div class="muted">Once uploaded, GitHub Pages will serve this at your project URL.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section>
+        <div class="card" style="margin-top:20px">
+          <h2 style="margin:0 0 8px">Gallery</h2>
+          <div class="gallery" id="gallery">
+            <img src="https://picsum.photos/seed/1/600/400" alt="sample 1">
+            <img src="https://picsum.photos/seed/2/600/400" alt="sample 2">
+            <img src="https://picsum.photos/seed/3/600/400" alt="sample 3">
+            <img src="https://picsum.photos/seed/4/600/400" alt="sample 4">
+            <img src="https://picsum.photos/seed/5/600/400" alt="sample 5">
+            <img src="https://picsum.photos/seed/6/600/400" alt="sample 6">
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="card" style="margin-top:18px">
+          <h2 style="margin:0 0 8px">Contact</h2>
+          <p class="muted" style="margin:0 0 12px">This form is a non-functional placeholder. Replace with your backend or use a service like Formspree.</p>
+          <form onsubmit="event.preventDefault(); alert('Thanks — replace with real endpoint.');">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <input type="text" placeholder="Your name" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+              <input type="email" placeholder="Your email" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+            </div>
+            <textarea placeholder="Message" style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;height:120px"></textarea>
+            <div style="margin-top:10px">
+              <button class="cta" type="submit">Send message</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with ♥ — Drop this file in your GitHub repo as <strong>index.html</strong> to publish via GitHub Pages.
+    </footer>
+  </div>
+
+  <script>
+    function toggleNav(){
+      const nav = document.querySelector('nav');
+      if(!nav) return;
+      if(nav.style.display === 'block') nav.style.display = '';
+      else nav.style.display = 'block';
+    }
+
+    function copySnippet(){
+      // copy a short instruction to clipboard (not the whole file to avoid huge clipboard content in browsers)
+      const text = 'Add index.html to your repo root and enable GitHub Pages in repository settings.';
+      navigator.clipboard?.writeText(text).then(()=>{
+        alert('Short publish instructions copied to clipboard.');
+      }).catch(()=>{
+        alert('Could not copy — please select and copy manually.');
+      });
+    }
+  </script>
+</body>
+</html>
+
